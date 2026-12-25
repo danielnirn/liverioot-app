@@ -1,0 +1,64 @@
+/* The look of the app: src/theme.ts */
+@font-face { font-family: Fredoka; font-weight: 600; font-display: swap; src: url(/fonts/Fredoka_600SemiBold.ttf); }
+@font-face { font-family: Rubik; font-display: swap; src: url(/fonts/Rubik_400Regular.ttf); }
+:root { --forest: #03652B; --leaf: #3A7607; --mist: #E8F4D3; --cream: #FEF9F0; --ink: #332E2A; --muted: #625C52; --line: #E7E3D2; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--cream); color: var(--ink); font: 1.125rem/1.6 Rubik, system-ui, sans-serif; overflow-x: hidden; }
+h1, h2, h3, .tagline, .pace, .button, .open { font-family: Fredoka, system-ui, sans-serif; font-weight: 600; line-height: 1.2; }
+h1, h2, h3 { color: var(--forest); text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 7vw, 4rem); }
+h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); text-align: center; }
+h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+ul { list-style: none; padding: 0; }
+a { color: var(--leaf); }
+a:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+
+.top { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; max-width: 1080px; margin: auto; padding: 8px 20px; }
+.top nav { display: flex; }
+.top nav > * { display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; font-size: 1rem; color: var(--ink); }
+.top nav > :first-child { padding-inline-start: 0; }
+.top nav > span { color: var(--leaf); text-decoration: underline; text-underline-offset: 4px; }
+.top nav > a { text-decoration: none; }
+.top nav > a:hover { text-decoration: underline; }
+.open { display: none; align-items: center; min-height: 48px; }
+
+.hero { text-align: center; }
+.logo { display: block; width: min(260px, 60vw); margin: 0 auto; }
+.mark { display: block; width: 100%; }
+.scene { position: relative; height: clamp(250px, 40vw, 440px); margin-top: -8px; }
+.hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kiwi { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 1; transform: translateX(-50%); }
+.hello { max-width: 640px; margin: auto; padding: 24px 20px 0; }
+.tagline { color: var(--leaf); font-size: clamp(1.25rem, 3vw, 1.625rem); margin-top: 8px; }
+.about { margin: 16px 0 24px; text-wrap: pretty; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 12px 40px; border-radius: 30px; background: var(--forest); color: #fff; font-size: 1.25rem; text-decoration: none; }
+.button:hover { background: #024D21; }
+.small { margin-top: 12px; font-size: 1rem; color: var(--muted); }
+
+.wide { max-width: 860px; margin: auto; padding: 88px 20px; }
+.feature { display: grid; gap: 24px; justify-items: center; text-align: center; margin-top: 56px; }
+.feature p { margin-top: 8px; }
+.feature img { width: min(280px, 76vw); height: auto; border-radius: 32px; border: 8px solid #fff; outline: 1px solid var(--line); }
+
+.band { background: var(--mist); padding: 64px 20px; }
+.worlds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 16px; max-width: 960px; margin: 40px auto 0; text-align: center; }
+.worlds li { display: grid; justify-items: center; gap: 8px; overflow-wrap: anywhere; }
+.thing { width: 88px; }
+
+.know { max-width: 680px; margin: auto; padding: 72px 20px; }
+.know ul { margin-top: 24px; }
+.know li { padding: 16px 0; border-top: 1px solid var(--line); }
+.know li:first-child { border: 0; }
+
+.end { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: center; justify-content: center; padding: 0 20px 72px; text-align: center; }
+.wave { width: 200px; }
+.pace { color: var(--forest); font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: 20px; }
+
+@media (min-width: 720px) {
+  .open { display: inline-flex; }
+  .feature { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; justify-items: start; text-align: start; margin-top: 72px; }
+  .feature img { justify-self: center; }
+  .feature:nth-child(even) > div { order: 2; }
+  .worlds { grid-template-columns: repeat(6, 1fr); }
+}
